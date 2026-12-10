@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ហ្គេមទាយលេខ</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; margin-top: 60px;">
+  <h2>ហ្គេមទាយលេខ (១ ដល់ ១០)</h2>
+  <p>វាយលេខពី ១ ដល់ ១០ រួចចុច «ទាយ»៖</p>
+  <input type="number" id="guess" min="1" max="10">
+  <button onclick="checkGuess()">ទាយ</button>
+  <p id="result"></p>
+
+  <script>
+    const secret = Math.floor(Math.random() * 10) + 1;
+    function checkGuess() {
+      const userGuess = Number(document.getElementById("guess").value);
+      const out = document.getElementById("result");
+      if (userGuess === secret) {
+        out.innerText = "ត្រឹមត្រូវ! អ្នកទាយត្រូវលេខ " + secret + " ហើយ!";
+      } else if (userGuess < secret) {
+        out.innerText = "លេខតូចពេក! សាកល្បងលេខធំជាងនេះបន្តិច។";
+      } else {
+        out.innerText = "លេខធំពេក! សាកល្បងលេខតូចជាងនេះបន្តិច។";
+      }
+    }
+  </script>
+</body>
+</html>
